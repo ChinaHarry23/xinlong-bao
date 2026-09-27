@@ -5,3 +5,7 @@ out
 *.log
 .env*
 .vercel
+
+# Python (resume generator)
+__pycache__/
+*.py[cod]
