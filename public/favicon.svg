@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#000"/>
-  <path d="M5 25h7l3-18H8z" fill="#0066b1"/>
-  <path d="M13 25h5l3-18h-5z" fill="#1c69d4"/>
-  <path d="M19 25h5l3-18h-5z" fill="#e22718"/>
+  <rect width="32" height="32" rx="8" fill="#09090b"/>
+  <rect x="1.25" y="1.25" width="29.5" height="29.5" rx="7" fill="none" stroke="#e4e4e7"/>
+  <text x="16" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#e4e4e7">xb</text>
 </svg>

@@ -11,7 +11,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
-from reportlab.platypus import Frame, PageBreak, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import Frame, Paragraph, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parent
 HEADSHOT = ROOT / "headshot.png"
@@ -139,11 +139,11 @@ def styles() -> dict[str, ParagraphStyle]:
         "proj": ParagraphStyle(
             "proj",
             fontName=FONT_BOLD,
-            fontSize=8.5,
-            leading=11,
-            textColor=TEXT,
-            spaceBefore=2,
-            spaceAfter=0.4,
+            fontSize=9.2,
+            leading=12,
+            textColor=ACCENT,
+            spaceBefore=4,
+            spaceAfter=1,
         ),
         "tech": ParagraphStyle(
             "tech",
@@ -240,7 +240,7 @@ def draw_circle_photo(c: canvas.Canvas, x: float, y: float, d: float) -> None:
     c.circle(x + d / 2, y + d / 2, d / 2, stroke=1, fill=0)
 
 
-def draw_sidebar(c: canvas.Canvas, s: dict[str, ParagraphStyle], *, page: int) -> None:
+def draw_sidebar(c: canvas.Canvas, s: dict[str, ParagraphStyle]) -> None:
     x = MARGIN
     y = MARGIN
     h = PAGE_H - 2 * MARGIN
@@ -249,18 +249,12 @@ def draw_sidebar(c: canvas.Canvas, s: dict[str, ParagraphStyle], *, page: int) -
 
     inner_x = x + 5.5 * mm
     inner_w = SIDEBAR_W - 11 * mm
-    if page == 1:
-        photo_x = x + (SIDEBAR_W - PHOTO_D) / 2
-        photo_y = PAGE_H - MARGIN - 8 * mm - PHOTO_D
-        draw_circle_photo(c, photo_x, photo_y, PHOTO_D)
-        top = photo_y - 5 * mm
-    else:
-        top = PAGE_H - MARGIN - 8 * mm
+    photo_x = x + (SIDEBAR_W - PHOTO_D) / 2
+    photo_y = PAGE_H - MARGIN - 8 * mm - PHOTO_D
+    draw_circle_photo(c, photo_x, photo_y, PHOTO_D)
+    top = photo_y - 5 * mm
 
     story: list = []
-    if page > 1:
-        story.append(Paragraph("XINLONG BAO", s["side_h"]))
-        story.append(Paragraph("Portfolio continued", s["side_v"]))
     story.append(Paragraph("CONTACT", s["side_h"]))
     story.append(Paragraph("Email", s["side_k"]))
     story.append(
@@ -358,7 +352,7 @@ def main_story(s: dict[str, ParagraphStyle], width: float) -> list:
             s["role"],
         ),
         Paragraph(
-            "Master of Computer Science (Advanced) student at the University of Sydney with a Computer Engineering background and industry experience in AI robotics, LLM applications, computer vision and embedded systems. Builds practical systems across robotics, AR haptics and local-first AI tools, with two first-author IEEE papers. Portfolio: <link href='https://xinlong-bao.com/work'><font color='#1F5D8C'>xinlong-bao.com/work</font></link>.",
+            "Master of Computer Science (Advanced) student at the University of Sydney with a Computer Engineering background and industry experience in AI robotics, LLM applications, computer vision and embedded systems. Builds practical systems across robotics, AR haptics and local-first AI tools, with two IEEE publications. Portfolio: <link href='https://xinlong-bao.com/work'><font color='#1F5D8C'>xinlong-bao.com/work</font></link>.",
             s["summary"],
         ),
     ]
@@ -396,7 +390,7 @@ def main_story(s: dict[str, ParagraphStyle], width: float) -> list:
         )
     )
     story.append(
-        Paragraph("AI &amp; Robotics Algorithm Engineer | Hangzhou, China", s["detail"])
+        Paragraph("AI &amp; Robotics Algorithm Engineer | Ningbo, China", s["detail"])
     )
     story.append(
         b(
@@ -438,51 +432,42 @@ def main_story(s: dict[str, ParagraphStyle], width: float) -> list:
     story.append(Spacer(1, 2))
     story += section_heading("Selected Projects", s)
 
-    page_one = [
-        (
+    story.append(
+        Paragraph(
             '<link href="https://xinlong-bao.com/work/haptic-glove">Haptic Glove for Apple Vision Pro</link> · 2023–24',
-            "Thesis wearable: ESP32 force, pin-array, vibration and TEC thermal feedback; Unity XR Hands on Vision Pro over UDP. IEEE GEM 2025.",
-        ),
+            s["proj"],
+        )
+    )
+    story.append(
+        b("Co-developed an ESP32 wearable for an AR escape room, combining force, pin-array, vibration and thermoelectric feedback.")
+    )
+    story.append(
+        b("Linked Unity XR Hands collision events to three ESP32 nodes over Wi-Fi/UDP to trigger feedback during virtual object interactions.")
+    )
+    story.append(
+        Paragraph(
+            '<link href="https://github.com/ChinaHarry23/bossify-with-claude">Bossify</link> · 2026',
+            s["proj"],
+        )
+    )
+    story.append(
+        b("Built a local-first auditor that imports Claude Code, Codex, Cursor and Aider sessions and scores outcomes against token spend.")
+    )
+    story.append(
+        b("Implemented a FastAPI dashboard backed by SQLite, with session-level cost breakdowns and optional LLM reviews via LM Studio or Ollama.")
+    )
+
+    supporting_projects = [
         (
             '<link href="https://github.com/ChinaHarry23/Usyd-Mastery">Usyd Mastery</link> · 2026',
-            "Five bilingual USYD CS hubs: SM-2 flashcards, quizzes, Canvas knowledge graphs, optional local LM Studio tutor.",
+            "Bilingual USYD course hubs with quizzes, SM-2 flashcards, knowledge graphs and an optional local AI tutor.",
         ),
-        (
-            '<link href="https://xinlong-bao.com/work/aisle">Aisle</link> · 2026',
-            "Next.js founder desk with four local-LLM agent seats (trend, creative, compliance, media) and a human-in-the-loop campaign loop.",
-        ),
-    ]
-    page_two = [
         (
             '<link href="https://xinlong-bao.com/work/learnpdf">LearnPDF</link> · 2026',
-            "Native SwiftUI macOS notebook: PDF/Office import, FSRS cards, quiz kits, Keychain-backed OpenAI, Anthropic and LM Studio.",
-        ),
-        (
-            '<link href="https://github.com/ChinaHarry23/bossify-with-claude">Bossify</link> · 2026',
-            "Local ROI auditor for Claude Code, Cursor, Codex and Aider: import sessions, score token spend, optional local-LLM judge.",
-        ),
-        (
-            '<link href="https://xinlong-bao.com/work/beadworks">BeadWorks</link> · 2026',
-            "LAN FastAPI tool: photograph a fuse-bead chart, detect the grid in CIE Lab, place colours, track stock vs used.",
-        ),
-        (
-            '<link href="https://github.com/ChinaHarry23/Idea-graden">TreeHub</link> · 2026',
-            "Local-first GitHub for ideas: React Flow trees, genome graph, persisted forest. Clickable MVP.",
-        ),
-        (
-            '<link href="https://github.com/ChinaHarry23/9001-final-project">CloverPit 2D</link> · 2026',
-            "Complete Pygame fan prototype (COMP9001): 5x3 slots, 30 charms, pytest, Docker leaderboard, macOS DMG.",
-        ),
-        (
-            '<link href="https://xinlong-bao.com/work/reverse-ai-ad">Reverse AI ads</link> · 2026',
-            "Preregistered audit of product rankings in llama3.1:8b, plus a private BM25 RAG testbed with fictional brands.",
-        ),
-        (
-            '<link href="https://xinlong-bao.com/work/algo">Algo</link> / <link href="https://xinlong-bao.com/work/quant-atlas">Quant Atlas</link> · 2026',
-            "CLRS rebuilt as 62 visual React lessons, plus a static four-desk quant study map with a toy expectancy lab.",
+            "SwiftUI macOS study app with PDF and Office import, FSRS flashcards and AI-generated quizzes.",
         ),
     ]
-    for title, blurb in page_one:
+    for title, blurb in supporting_projects:
         story.append(
             Paragraph(
                 f'<font color="#1F5D8C"><b>{title}</b></font><br/>{blurb}',
@@ -494,26 +479,16 @@ def main_story(s: dict[str, ParagraphStyle], width: float) -> list:
     story += section_heading("Publications", s)
     story.append(
         Paragraph(
-            'IEEE GEM 2025 (first author): Design and Development of Haptic Gloves and Temperature Feedback Module for Apple Vision Pro',
+            'IEEE GEM 2025: Design and Development of Haptic Gloves and Temperature Feedback Module for Apple Vision Pro',
             s["detail"],
         )
     )
     story.append(
         Paragraph(
-            'IEEE HNICEM 2023 (first author): A Software Management System Solution for Digitalization and Automation in Construction Sector',
+            'IEEE HNICEM 2023: A Software Management System Solution for Digitalization and Automation in Construction Sector',
             s["detail"],
         )
     )
-
-    story.append(PageBreak())
-    story += section_heading("Selected Projects, continued", s)
-    for title, blurb in page_two:
-        story.append(
-            Paragraph(
-                f'<font color="#1F5D8C"><b>{title}</b></font><br/>{blurb}',
-                s["proj_block"],
-            )
-        )
 
     story.append(Spacer(1, 4))
     story += section_heading("Technical Summary", s)
@@ -538,98 +513,45 @@ def main_story(s: dict[str, ParagraphStyle], width: float) -> list:
     return story
 
 
-def draw_footer(c: canvas.Canvas, page: int, pages: int) -> None:
+def build(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    s = styles()
+    main_x = MARGIN + SIDEBAR_W + GAP
+    main_w = PAGE_W - main_x - MARGIN
+    main_y = MARGIN + 5 * mm
+    main_h = PAGE_H - 2 * MARGIN - 6 * mm
+
+    c = canvas.Canvas(str(path), pagesize=A4)
+    c.setTitle("Xinlong Bao — Resume")
+    c.setAuthor("Xinlong Bao")
+    c.setSubject("AI, robotics, computer vision and local LLM systems")
+    draw_sidebar(c, s)
+
+    frame = Frame(
+        main_x,
+        main_y,
+        main_w,
+        main_h,
+        leftPadding=0,
+        rightPadding=0,
+        topPadding=0,
+        bottomPadding=0,
+        showBoundary=0,
+    )
+    story = main_story(s, main_w)
+    frame.addFromList(story, c)
+    if story:
+        raise SystemExit("Resume content exceeds one A4 page.")
+
     c.setFont(FONT, 6.5)
     c.setFillColor(MUTED)
-    if pages > 1:
-        c.drawString(MARGIN + SIDEBAR_W + GAP, 7 * mm, f"Page {page} of {pages}")
     c.drawRightString(
         PAGE_W - MARGIN,
         7 * mm,
         "Clickable links enabled in PDF  ·  xinlong-bao.com",
     )
-
-
-def fill_frame(frame: Frame, story: list, c: canvas.Canvas) -> None:
-    while story:
-        if isinstance(story[0], PageBreak):
-            del story[0]
-            return
-        if not frame.add(story[0], c, trySplit=0):
-            break
-        del story[0]
-
-
-def paginate(c: canvas.Canvas, story: list, s: dict[str, ParagraphStyle]) -> int:
-    main_x = MARGIN + SIDEBAR_W + GAP
-    main_w = PAGE_W - main_x - MARGIN
-    main_y = MARGIN + 5 * mm
-    main_h = PAGE_H - 2 * MARGIN - 6 * mm
-    page = 1
-    while story:
-        draw_sidebar(c, s, page=page)
-        frame = Frame(
-            main_x,
-            main_y,
-            main_w,
-            main_h,
-            leftPadding=0,
-            rightPadding=0,
-            topPadding=0,
-            bottomPadding=0,
-            showBoundary=0,
-        )
-        before = len(story)
-        fill_frame(frame, story, c)
-        if len(story) == before:
-            raise SystemExit("Resume stuck: a flowable is larger than the main frame.")
-        if story:
-            c.showPage()
-            page += 1
-    return page
-
-
-def build(path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    s = styles()
-    main_w = PAGE_W - MARGIN * 2 - SIDEBAR_W - GAP
-    story = main_story(s, main_w)
-
-    c = canvas.Canvas(str(path), pagesize=A4)
-    c.setTitle("Xinlong Bao — Resume")
-    c.setAuthor("Xinlong Bao")
-    c.setSubject("AI, robotics, computer vision and local LLM systems")
-    pages = paginate(c, list(story), s)
-
-    c = canvas.Canvas(str(path), pagesize=A4)
-    c.setTitle("Xinlong Bao — Resume")
-    c.setAuthor("Xinlong Bao")
-    c.setSubject("AI, robotics, computer vision and local LLM systems")
-    leftover = main_story(s, main_w)
-    page = 1
-    main_x = MARGIN + SIDEBAR_W + GAP
-    main_y = MARGIN + 5 * mm
-    main_h = PAGE_H - 2 * MARGIN - 6 * mm
-    while leftover:
-        draw_sidebar(c, s, page=page)
-        frame = Frame(
-            main_x,
-            main_y,
-            main_w,
-            main_h,
-            leftPadding=0,
-            rightPadding=0,
-            topPadding=0,
-            bottomPadding=0,
-            showBoundary=0,
-        )
-        fill_frame(frame, leftover, c)
-        draw_footer(c, page, pages)
-        if leftover:
-            c.showPage()
-            page += 1
     c.save()
-    print(f"Wrote {path} ({pages} page{'s' if pages != 1 else ''})")
+    print(f"Wrote {path} (1 page)")
 
 
 if __name__ == "__main__":

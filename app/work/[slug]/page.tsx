@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/lib/projects";
+import { getProject, projects, projectsInOrder } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 const sections = [
@@ -23,15 +23,16 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
-  const idx = projects.findIndex((p) => p.slug === slug);
-  const prev = projects[idx - 1];
-  const next = projects[idx + 1];
+  const ordered = projectsInOrder(projects);
+  const idx = ordered.findIndex((p) => p.slug === slug);
+  const prev = ordered[idx - 1];
+  const next = ordered[idx + 1];
 
   return (
-    <main id="main-content" className="site-container page-content project-detail">
+    <main id="main-content" className="page-content project-detail">
       <Link href="/work" className="breadcrumb"><span aria-hidden="true">←</span> All work</Link>
       <div className="page-heading">
-        <p className="eyebrow">{project.category} / {project.year}</p>
+        <p className="eyebrow">{project.category} / {project.comingSoon ? "Coming soon" : project.year}</p>
         <h1 className="page-title">{project.title}</h1>
         <p>{project.lede}</p>
         {(project.live || project.repo) && <div className="detail-actions">

@@ -5,9 +5,9 @@ const live = projects.filter((p) => p.live);
 
 export default function LivePage() {
   return (
-    <main id="main-content" className="site-container page-content">
+    <main id="main-content" className="page-content">
       <div className="page-heading">
-        <p className="eyebrow">Made to be explored</p><h1 className="page-title">Less reading.<br />More doing.</h1>
+        <p className="eyebrow">Made to be explored</p><h1 className="page-title">Less reading. More doing.</h1>
         <p>Interactive projects, right here in your browser. Open a demo, try an idea, and see how it works.</p>
       </div>
       {live.map((project, index) => <section key={project.slug} className="live-section">

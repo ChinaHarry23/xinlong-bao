@@ -65,7 +65,7 @@ export const bench: {
   kind: string;
   tone: string;
   spec: string;
-  note: string;
+  note?: string;
   src: string;
   alt: string;
   fit: "cover" | "contain";
@@ -89,6 +89,15 @@ export const bench: {
     src: "/life/bench/alienware-16.jpg",
     alt: "Alienware 16, Lunar Light lid and stadium lighting",
     fit: "cover",
+  },
+  {
+    name: "MacBook Pro",
+    kind: "M5 Max",
+    tone: "apple",
+    spec: "PROLED XDR display · 128 GB unified memory · 2 TB SSD",
+    src: "/life/bench/macbook-pro-proled-xdr.jpg",
+    alt: "MacBook Pro with PROLED XDR display",
+    fit: "contain",
   },
   {
     name: "MacBook Pro",
@@ -124,10 +133,10 @@ export const bench: {
     name: "Mac Studio",
     kind: "M5 Ultra · queued",
     tone: "next",
-    spec: "512 GB @ 1.2 TB/s · 1 TB SSD @ 15 GB/s",
+    spec: "256 GB @ 1.2 TB/s · 1 TB SSD @ 15 GB/s",
     note: "Next machine. Same climb as the PhD.",
-    src: "/life/bench/m5-ultra.png",
-    alt: "Apple M5 Ultra chip graphic: 36-core CPU, 80-core GPU, 512 GB",
+    src: "/life/bench/mac-studio-m5.jpg",
+    alt: "Front view of a silver Mac Studio",
     fit: "contain",
   },
 ];
@@ -149,7 +158,7 @@ export const experience = [
   {
     place: "Zhejiang Jubianyun Technology",
     detail: "AI & Robotics Algorithm Engineer · Feb–Aug 2025",
-    where: "Hangzhou",
+    where: "Ningbo",
     notes: [
       "Reinforcement learning and secondary development on Unitree Go2 EDU and Agibot X1 for nuclear-plant scenarios.",
       "YOLO vision for construction-site classification; local and cloud recognition.",

@@ -29,6 +29,7 @@ export type Project = {
   category: Category
   stack: string[]
   featured?: boolean
+  comingSoon?: boolean
   images: { src: string; alt: string }[]
   live?: string
   repo?: string
@@ -116,6 +117,7 @@ export const projects: Project[] = [
     year: "2026",
     category: "software",
     featured: true,
+    comingSoon: true,
     stack: ["Next.js", "React", "Zustand", "local LLMs"],
     images: [{ src: "/projects/aisle.png", alt: "Aisle founder desk overview" }],
     intro: [
@@ -144,7 +146,7 @@ export const projects: Project[] = [
     featured: true,
     stack: ["Next.js", "React Flow", "Zustand", "TanStack Query"],
     repo: "https://github.com/ChinaHarry23/Idea-graden",
-    images: [{ src: "/projects/treehub.png", alt: "TreeHub idea canvas" }],
+    images: [{ src: "/projects/treehub.png", alt: "TreeHub forest workspace with the My forest home" }],
     intro: [
       "TreeHub is a clickable prototype: plant an idea, grow it as a tree, watch vines between related work. The README calls it polished, not production-ready. GitHub still uses the first-edition name Idea-graden.",
       "The UI problem is making a knowledge graph feel like a garden instead of a whiteboard — stages from seed through fruit, a genome fingerprint, bounties, a forest view.",
@@ -226,7 +228,7 @@ export const projects: Project[] = [
     featured: true,
     stack: ["Python", "FastAPI", "SQLite", "LM Studio"],
     repo: "https://github.com/ChinaHarry23/bossify-with-claude",
-    images: [],
+    images: [{ src: "/projects/bossify.png", alt: "Bossify overview with spend, efficiency, and a 2026 activity heatmap" }],
     intro: [
       "token-roi / bossify-with-claude: treat Claude Code (and Codex, Cursor, Aider) token spend as capital allocation. Point it at ~/.claude/projects/, get a boss dashboard on 127.0.0.1:8787. MIT, bilingual, local-first. Author @chinaharry.",
       "The joke in the README is the spec: vibe-coding still has a unit cost. Nested lab copies of this repo are gone; this is the GitHub tree.",
@@ -396,4 +398,30 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
-export const featured = projects.filter((p) => p.featured);
+/** Homepage and Work listing: the projects that should be seen first. */
+export const projectOrder = [
+  "bossify",
+  "haptic-glove",
+  "usyd-mastery",
+  "treehub",
+  "aisle",
+  "beadworks",
+  "learnpdf",
+  "reverse-ai-ad",
+  "dgl",
+  "cloverpit",
+  "algo",
+  "quant-atlas",
+  "wildlife-path-light",
+] as const;
+
+export function projectsInOrder(list: Project[] = projects) {
+  const rank = new Map<string, number>(projectOrder.map((slug, index) => [slug, index]));
+  return [...list].sort(
+    (a, b) => (rank.get(a.slug) ?? projectOrder.length) - (rank.get(b.slug) ?? projectOrder.length),
+  );
+}
+
+export const spotlight = ["bossify", "haptic-glove", "usyd-mastery", "treehub", "aisle"].map(
+  (slug) => getProject(slug)!,
+);

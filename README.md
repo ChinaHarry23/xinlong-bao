@@ -9,6 +9,10 @@ npm run dev
 
 http://localhost:3333
 
+## Agentic Activity
+
+With Bossify running locally on port 8787, run `node scripts/export-agentic-activity.mjs` to refresh the portfolio's activity snapshot. The export contains yearly totals and daily active-session counts for the portfolio owner's Bossify account. Static builds use this snapshot.
+
 ## Public hosting
 
 | URL | Host |

@@ -21,7 +21,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="site-container page-content about-page">
+    <main id="main-content" className="page-content about-page">
       <p className="cat">About</p>
       <h1 className="font-display mt-3 text-5xl tracking-tight">Xinlong Bao</h1>
       <p className="mt-2 text-paper-dim">
@@ -112,7 +112,7 @@ export default function AboutPage() {
         <h2 className="font-display mt-3 text-3xl tracking-tight">Machines on hand.</h2>
         <ul className="bench-grid">
           {bench.map((row) => (
-            <li key={row.name} className="machine" data-tone={row.tone}>
+            <li key={`${row.name}-${row.kind}`} className="machine" data-tone={row.tone}>
               <div className="machine-shot" data-fit={row.fit}>
                 <img src={row.src} alt={row.alt} loading="lazy" />
               </div>
@@ -121,7 +121,7 @@ export default function AboutPage() {
                   {row.name} · {row.kind}
                 </p>
                 <p className="mt-1 font-mono text-xs tracking-wide">{row.spec}</p>
-                <p className="mt-1 text-sm text-paper-dim">{row.note}</p>
+                {row.note && <p className="mt-1 text-sm text-paper-dim">{row.note}</p>}
               </div>
             </li>
           ))}

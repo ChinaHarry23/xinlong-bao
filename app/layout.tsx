@@ -1,30 +1,38 @@
-import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Caveat, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-const sans = Inter({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex",
+  variable: "--font-geist-mono",
+});
+
+const hand = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Xinlong Bao",
+    default: "Xinlong Bao — Engineer",
     template: "%s — Xinlong Bao",
   },
   description:
     "Xinlong Bao — Harry, 包新龙. Computer science at Sydney. Projects in wearable haptics, spatial computing, AI, and software.",
   icons: { icon: "/favicon.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({
@@ -33,12 +41,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`}>
-      <body className="min-h-screen antialiased">
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable} ${hand.variable}`}>
+      <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <SiteHeader />
-        {children}
-        <SiteFooter />
+        <div className="site-frame">
+          {children}
+          <SiteFooter />
+        </div>
         <Analytics />
         <SpeedInsights />
       </body>
